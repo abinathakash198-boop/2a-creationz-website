@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2A Creationz | Premium Production Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--accent:#d4af37;
+--dark:#050505;
+--panel:rgba(255,255,255,0.05);
+--glow:rgba(212,175,55,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#000;color:#fff;overflow-x:hidden;position:relative;}
+
+/* Animated Background Glow */
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle at 20% 30%, rgba(212,175,55,0.15), transparent 40%),
+radial-gradient(circle at 80% 70%, rgba(212,175,55,0.1), transparent 40%);
+animation:move 12s linear infinite alternate;
+z-index:-1;
+}
+@keyframes move{0%{transform:translate(0,0);}100%{transform:translate(-10%,-10%);}}
+
+header{
+display:flex;justify-content:space-between;align-items:center;padding:20px 6%;background:rgba(0,0,0,0.8);
+backdrop-filter:blur(10px);position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.logo{font-size:24px;font-weight:800;color:var(--accent);letter-spacing:1px;}
+nav a{margin-left:25px;text-decoration:none;color:#aaa;transition:0.3s;font-size:14px;}
+nav a:hover{color:var(--accent);}
+
+/* HERO */
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 20px;position:relative;}
+.hero h1{font-size:clamp(45px,8vw,90px);margin-bottom:20px;}
+.gold{color:var(--accent);text-shadow:0 0 25px var(--glow);}
+.hero p{color:#aaa;max-width:700px;margin-bottom:40px;}
+.btn{background:var(--accent);color:#000;padding:15px 50px;border-radius:50px;font-weight:700;border:none;cursor:pointer;transition:0.3s;}
+.btn:hover{transform:scale(1.08);box-shadow:0 0 30px var(--glow);}
+
+/* Shinchan fun floating */
+.shinchan{
+position:absolute;
+bottom:40px;right:60px;width:120px;animation:float 3s ease-in-out infinite;cursor:pointer;
+}
+@keyframes float{0%{transform:translateY(0);}50%{transform:translateY(-15px);}100%{transform:translateY(0);}}
+
+/* SECTIONS */
+section{padding:100px 6%;}
+.section-title{text-align:center;color:var(--accent);margin-bottom:60px;font-size:30px;}
+.content{max-width:900px;margin:auto;text-align:center;color:#aaa;line-height:1.8;}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;}
+.card{background:var(--panel);padding:35px;border-radius:25px;border:1px solid rgba(255,255,255,0.05);transition:0.4s;opacity:0;transform:translateY(50px);}
+.card:hover{transform:translateY(-10px);border-color:var(--accent);box-shadow:0 0 25px var(--glow);}
+.card h3{color:var(--accent);margin-bottom:15px;}
+.explore-btn{margin-top:15px;padding:10px 25px;border:none;background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:30px;cursor:pointer;transition:0.3s;}
+.explore-btn:hover{background:var(--accent);color:#000;}
+
+/* Modal */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);justify-content:center;align-items:center;z-index:2000;}
+.modal-content{background:#111;padding:40px;border-radius:20px;max-width:500px;text-align:center;border:1px solid var(--accent);position:relative;}
+.close{position:absolute;right:20px;top:15px;font-size:25px;cursor:pointer;color:var(--accent);}
+
+/* BOOKING */
+form{max-width:600px;margin:auto;display:flex;flex-direction:column;gap:15px;}
+input,select,textarea{padding:15px;border-radius:10px;border:none;background:#222;color:#fff;}
+textarea{resize:none;height:100px;}
+
+/* FOOTER */
+footer{background:#050505;padding:60px 6%;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;}
+.footer-grid h3{color:var(--accent);margin-bottom:15px;}
+.footer-grid p{color:#777;margin-bottom:8px;font-size:14px;}
+.bottom{text-align:center;color:#555;margin-top:40px;font-size:13px;}
+
+/* Media */
+@media(max-width:768px){nav{display:none;} .hero h1{font-size:50px;}}
+.show{opacity:1;transform:translateY(0);transition:0.6s;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">2A CREATIONZ</div>
+<nav>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#process">Process</a>
+<a href="#booking">Book</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Delivering <span class="gold">Cinematic Excellence</span></h1>
+<p>Premium digital post-production studio specializing in high-impact video editing, reel production and professional visual storytelling.</p>
+<button class="btn" onclick="document.getElementById('booking').scrollIntoView()">Book Your Project</button>
+<img src="https://upload.wikimedia.org/wikipedia/en/5/50/Shinchan.png" class="shinchan" onclick="alert('Booking panna late panna koodadhu daaa! 😜')">
+ onclick="alert <"('booking mukkiyom broo!!')">
+</section>
+
+<section id="about">
+<h2 class="section-title">About Us</h2>
+<div class="content">
+2A Creationz is a fast-growing premium post-production studio committed to delivering cinematic quality visuals.
+We combine creativity, storytelling, and technical precision to transform raw footage into impactful digital experiences.
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Vision & Mission</h2>
+<div class="grid">
+<div class="card"><h3>Our Vision</h3><p>To become a leading digital production brand recognized for quality and creative excellence.</p></div>
+<div class="card"><h3>Our Mission</h3><p>To deliver affordable, professional-grade editing services with fast turnaround and client satisfaction.</p></div>
+</div>
+</section>
+
+<section id="services">
+<h2 class="section-title">Our Services</h2>
+<div class="grid">
+<div class="card">
+<h3>Photo Editing – ₹200</h3>
+<p>High-end retouching, cinematic grading & lighting enhancements.</p>
+<button class="explore-btn" onclick="openModal('photo')">Explore</button>
+</div>
+<div class="card">
+<h3>Video Editing – ₹300</h3>
+<p>Smooth transitions, subtitles, cinematic cuts & music sync.</p>
+<button class="explore-btn" onclick="openModal('video')">Explore</button>
+</div>
+<div class="card">
+<h3>Reel Editing – ₹400</h3>
+<p>Trending Instagram-ready viral content editing.</p>
+<button class="explore-btn" onclick="openModal('reel')">Explore</button>
+</div>
+<div class="card">
+<h3>Short Film – ₹1000+</h3>
+<p>Complete storytelling, color grading & sound design.</p>
+<button class="explore-btn" onclick="openModal('short')">Explore</button>
+</div>
+</div>
+</section>
+
+<section id="process">
+<h2 class="section-title">Our Workflow</h2>
+<div class="grid">
+<div class="card"><h3>1. Submit</h3><p>Client shares raw files and requirements.</p></div>
+<div class="card"><h3>2. Edit</h3><p>Professional editing & enhancement process.</p></div>
+<div class="card"><h3>3. Review</h3><p>Preview shared for revisions.</p></div>
+<div class="card"><h3>4. Deliver</h3><p>Final high-quality output delivered.</p></div>
+</div>
+</section>
+
+<section id="booking">
+<h2 class="section-title">Book Your Slot</h2>
+<form id="bookingForm">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+<select id="service">
+<option>Photo Editing</option>
+<option>Video Editing</option>
+<option>Reel Editing</option>
+<option>Short Film Editing</option>
+</select>
+<textarea id="details" placeholder="Project Details"></textarea>
+<button class="btn">Confirm Booking</button>
+</form>
+</section>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<h2 id="modalTitle"></h2>
+<p id="modalText"></p>
+</div>
+</div>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>2A Creationz</h3>
+<p>Premium Digital Production Studio</p>
+</div>
+<div>
+<h3>Business Contact</h3>
+<p>📞 8903487874</p>
+<p>📞 6369504902</p>
+<p>📧 2acreationz@gmail.com</p>
+</div>
+<div>
+<h3>Delivery Policy</h3>
+<p>Standard delivery 24–72 hours.</p>
+<p>Revisions within 24 hours.</p>
+</div>
+</div>
+<div class="bottom">
+© 2026 2A CREATIONZ. All Rights Reserved.
+</div>
+</footer>
+
+<script>
+// Booking WhatsApp
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+e.preventDefault();
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let service=document.getElementById("service").value;
+let details=document.getElementById("details").value;
+let message=`✨ NEW BOOKING - 2A CREATIONZ ✨
+Name: ${name}
+Phone: ${phone}
+Service: ${service}
+Details: ${details}
+Please confirm availability.`;
+let encoded=encodeURIComponent(message);
+window.open(`https://wa.me/918903487874?text=${encoded}`,"_blank");
+});
+
+// Modal
+function openModal(type){
+let title=document.getElementById("modalTitle");
+let text=document.getElementById("modalText");
+if(type==="photo"){title.innerText="Photo Editing Details";text.innerText="Includes cinematic color grading, skin retouching, lighting correction and premium export.";}
+else if(type==="video"){title.innerText="Video Editing Details";text.innerText="Smooth transitions, subtitles, cinematic cuts, music sync, and professional rendering.";}
+else if(type==="reel"){title.innerText="Reel Editing Details";text.innerText="Trending Instagram-ready viral content editing, captioning, and effects.";}
+else if(type==="short"){title.innerText="Short Film Editing";text.innerText="Complete storytelling, color grading, sound design, and cinematic output.";}
+document.getElementById("modal").style.display="flex";
+}
+function closeModal(){document.getElementById("modal").style.display="none";}
+
+// Scroll reveal
+window.addEventListener("scroll",()=>{
+document.querySelectorAll(".card").forEach(card=>{
+let pos=card.getBoundingClientRect().top;
+if(pos<window.innerHeight-100){card.classList.add("show");}
+});
+});
+</script>
+
+</body>
+</html>
